@@ -22,7 +22,7 @@
 #import "MKTextButtonCell.h"
 #import "MKTextSwitchCell.h"
 #import "MKButtonMsgCell.h"
-#import "MKAlertController.h"
+#import "MKAlertView.h"
 
 #import "MKPIRInterface+MKPIRConfig.h"
 
@@ -278,27 +278,23 @@ MKButtonMsgCellDelegate>
 
 #pragma mark - 关机
 - (void)powerOff {
-    NSString *msg = @"Are you sure to turn off the device? Please make sure the device has a button to turn on!";
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Warning!"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_pir_needDismissAlert";
     @weakify(self);
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
         @strongify(self);
         MKTextSwitchCellModel *cellModel = self.section2List[0];
         cellModel.isOn = NO;
         [self.tableView mk_reloadSection:2 withRowAnimation:UITableViewRowAnimationNone];
     }];
-    [alertView addAction:cancelAction];
     
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self sendPowerOffCommandToDevice];
     }];
-    [alertView addAction:moreAction];
-    
-    [self presentViewController:alertView animated:YES completion:nil];
+    NSString *msg = @"Are you sure to turn off the device? Please make sure the device has a button to turn on!";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_pir_needDismissAlert"];
 }
 
 - (void)sendPowerOffCommandToDevice {
@@ -316,21 +312,19 @@ MKButtonMsgCellDelegate>
 #pragma mark - 恢复出厂设置
 
 - (void)factoryReset {
-    NSString *msg = @"After factory reset,all the data will be reseted to the factory values.";
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Factory Reset"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_pir_needDismissAlert";
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil];
-    [alertView addAction:cancelAction];
     @weakify(self);
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self sendResetCommandToDevice];
     }];
-    [alertView addAction:moreAction];
-    
-    [self presentViewController:alertView animated:YES completion:nil];
+    NSString *msg = @"After factory reset,all the data will be reseted to the factory values.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Factory Reset" message:msg notificationName:@"mk_pir_needDismissAlert"];
 }
 
 - (void)sendResetCommandToDevice{
@@ -348,23 +342,19 @@ MKButtonMsgCellDelegate>
 
 #pragma mark - 清除电池数据
 - (void)batteryReset {
-    NSString *msg = @"Are you sure to reset battery?";
-    MKAlertController *alertView = [MKAlertController alertControllerWithTitle:@"Warning!"
-                                                                       message:msg
-                                                                preferredStyle:UIAlertControllerStyleAlert];
-    alertView.notificationName = @"mk_pir_needDismissAlert";
     @weakify(self);
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
     }];
-    [alertView addAction:cancelAction];
     
-    UIAlertAction *moreAction = [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
         @strongify(self);
         [self sendBatteryResetCommandToDevice];
     }];
-    [alertView addAction:moreAction];
-    
-    [self presentViewController:alertView animated:YES completion:nil];
+    NSString *msg = @"Are you sure to reset battery?";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_pir_needDismissAlert"];
 }
 
 - (void)sendBatteryResetCommandToDevice {

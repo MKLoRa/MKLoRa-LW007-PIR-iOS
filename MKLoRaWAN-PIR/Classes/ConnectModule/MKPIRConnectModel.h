@@ -22,6 +22,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign, readonly)NSInteger deviceType;
 
+/// 固件版本是不是V1.3.0往后，支持0x4e/0x4f这两条协议
+@property (nonatomic, assign, readonly)BOOL isV130;
+
 /// 连接设备
 /// @param peripheral 设备
 /// @param deviceType 设备类型，目前00是旧版本，01为最新版本

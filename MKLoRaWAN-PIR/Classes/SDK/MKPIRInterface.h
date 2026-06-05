@@ -475,6 +475,28 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)pir_readLowPowerCondition1SampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
                                               failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Report When Motion Occupancy.
+/*
+ @{
+    @"isOn":@(YES),
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)pir_readReportWhenMotionOccupancyStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                                failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Report When No Motion Occupancy.
+/*
+ @{
+    @"isOn":@(YES),
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)pir_readReportWhenNoMotionOccupancyStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                                  failedBlock:(void (^)(NSError *error))failedBlock;
+
 
 #pragma mark - 配置
 /// Read the current network status of LoRaWAN.

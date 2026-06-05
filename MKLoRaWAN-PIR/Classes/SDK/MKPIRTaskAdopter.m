@@ -422,6 +422,20 @@
             @"times":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
         };
         operationID = mk_pir_taskReadLowPowerCondition1SampleTimesOperation;
+    }else if ([cmd isEqualToString:@"4e"]) {
+        //读取空间从空闲变为占用时上报功能开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_pir_taskReadReportWhenMotionOccupancyStatusOperation;
+    }else if ([cmd isEqualToString:@"4f"]) {
+        //读取空间从占用变为空闲时上报功能开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_pir_taskReadReportWhenNoMotionOccupancyStatusOperation;
     }else if ([cmd isEqualToString:@"54"]) {
         //读取LoRaWAN网络状态
         resultDic = @{
@@ -775,6 +789,12 @@
     }else if ([cmd isEqualToString:@"4d"]) {
         //配置低电判定条件1对应连续采样次数
         operationID = mk_pir_taskConfigLowPowerCondition1SampleTimesOperation;
+    }else if ([cmd isEqualToString:@"4e"]) {
+        //配置空间从空闲变为占用时上报功能开关
+        operationID = mk_pir_taskConfigReportWhenMotionOccupancyStatusOperation;
+    }else if ([cmd isEqualToString:@"4f"]) {
+        //配置空间从占用变为空闲时上报功能开关
+        operationID = mk_pir_taskConfigReportWhenNoMotionOccupancyStatusOperation;
     }else if ([cmd isEqualToString:@"50"]) {
         //配置LoRaWAN 入网
         operationID = mk_pir_taskRestartDeviceOperation;

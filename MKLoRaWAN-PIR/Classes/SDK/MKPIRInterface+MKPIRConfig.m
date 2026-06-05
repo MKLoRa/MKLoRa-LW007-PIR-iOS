@@ -691,6 +691,26 @@
                    failedBlock:failedBlock];
 }
 
++ (void)pir_configReportWhenMotionOccupancyStatus:(BOOL)isOn
+                                         sucBlock:(void (^)(void))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed014e0101" : @"ed014e0100");
+    [self configDataWithTaskID:mk_pir_taskConfigReportWhenMotionOccupancyStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)pir_configReportWhenNoMotionOccupancyStatus:(BOOL)isOn
+                                           sucBlock:(void (^)(void))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed014f0101" : @"ed014f0100");
+    [self configDataWithTaskID:mk_pir_taskConfigReportWhenNoMotionOccupancyStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 #pragma mark ****************************************Device System Params************************************************
 
 + (void)pir_restartDeviceWithSucBlock:(void (^)(void))sucBlock

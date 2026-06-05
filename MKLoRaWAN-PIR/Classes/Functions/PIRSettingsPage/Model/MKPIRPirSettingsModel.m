@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKPIRConnectModel.h"
+
 #import "MKPIRInterface.h"
 #import "MKPIRInterface+MKPIRConfig.h"
 
@@ -45,6 +47,16 @@
             [self operationFailedBlockWithMsg:@"Read PIR Status Error" block:failedBlock];
             return;
         }
+        if ([MKPIRConnectModel shared].isV130) {
+            if (![self readMotionOccupancy]) {
+                [self operationFailedBlockWithMsg:@"Report When Motion Occupancy" block:failedBlock];
+                return;
+            }
+            if (![self readNoMotionOccupancy]) {
+                [self operationFailedBlockWithMsg:@"Report When No Motion Occupancy" block:failedBlock];
+                return;
+            }
+        }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -74,6 +86,16 @@
         if (![self configPIRDelayTime]) {
             [self operationFailedBlockWithMsg:@"Config PIR Delay Time Error" block:failedBlock];
             return;
+        }
+        if ([MKPIRConnectModel shared].isV130) {
+            if (![self configMotionOccupancy]) {
+                [self operationFailedBlockWithMsg:@"Config When Motion Occupancy" block:failedBlock];
+                return;
+            }
+            if (![self configNoMotionOccupancy]) {
+                [self operationFailedBlockWithMsg:@"Config When No Motion Occupancy" block:failedBlock];
+                return;
+            }
         }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
@@ -125,6 +147,56 @@
 - (BOOL)configReportInterval {
     __block BOOL success = NO;
     [MKPIRInterface pir_configPIRReportInterval:[self.interval integerValue] sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readMotionOccupancy {
+    __block BOOL success = NO;
+    [MKPIRInterface pir_readReportWhenMotionOccupancyStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.motionOccupancy = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configMotionOccupancy {
+    __block BOOL success = NO;
+    [MKPIRInterface pir_configReportWhenMotionOccupancyStatus:self.motionOccupancy sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readNoMotionOccupancy {
+    __block BOOL success = NO;
+    [MKPIRInterface pir_readReportWhenNoMotionOccupancyStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.noMotionOccupancy = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configNoMotionOccupancy {
+    __block BOOL success = NO;
+    [MKPIRInterface pir_configReportWhenNoMotionOccupancyStatus:self.noMotionOccupancy sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

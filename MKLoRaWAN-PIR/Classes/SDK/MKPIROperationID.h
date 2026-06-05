@@ -69,6 +69,8 @@ typedef NS_ENUM(NSInteger, mk_pir_taskOperationID) {
     mk_pir_taskReadLowPowerCondition1VoltageThresholdOperation,  //读取低电判定条件1对应低电电压值
     mk_pir_taskReadLowPowerCondition1MinSampleIntervalOperation, //读取低电判定条件1对应最小采样间隔
     mk_pir_taskReadLowPowerCondition1SampleTimesOperation,       //读取低电判定条件1对应连续采样次数
+    mk_pir_taskReadReportWhenMotionOccupancyStatusOperation,     //读取空间从空闲变为占用时上报功能开关
+    mk_pir_taskReadReportWhenNoMotionOccupancyStatusOperation,   //读取空间从占用变为空闲时上报功能开关
     
 #pragma mark - 设备控制参数读取
     mk_pir_taskReadLorawanNetworkStatusOperation,    //读取LoRaWAN网络状态
@@ -138,6 +140,8 @@ typedef NS_ENUM(NSInteger, mk_pir_taskOperationID) {
     mk_pir_taskConfigLowPowerCondition1VoltageThresholdOperation,  //配置低电判定条件1对应低电电压值
     mk_pir_taskConfigLowPowerCondition1MinSampleIntervalOperation, //配置低电判定条件1对应最小采样间隔
     mk_pir_taskConfigLowPowerCondition1SampleTimesOperation,       //配置低电判定条件1对应连续采样次数
+    mk_pir_taskConfigReportWhenMotionOccupancyStatusOperation,     //配置空间从空闲变为占用时上报功能开关
+    mk_pir_taskConfigReportWhenNoMotionOccupancyStatusOperation,   //配置空间从占用变为空闲时上报功能开关
     
 #pragma mark - 配置设备状态参数
     mk_pir_taskRestartDeviceOperation,                   //重启设备

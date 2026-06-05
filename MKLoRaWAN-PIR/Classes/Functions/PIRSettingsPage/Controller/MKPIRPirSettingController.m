@@ -24,6 +24,8 @@
 #import "MKNormalTextCell.h"
 #import "MKTextSwitchCell.h"
 
+#import "MKPIRConnectModel.h"
+
 #import "MKPIRCentralManager.h"
 #import "MKPIRInterface.h"
 
@@ -45,6 +47,8 @@ MKPIRPirSettingsPickerCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section2List;
 
 @property (nonatomic, strong)NSMutableArray *section3List;
+
+@property (nonatomic, strong)NSMutableArray *section4List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -83,6 +87,10 @@ MKPIRPirSettingsPickerCellDelegate>
         return [cellModel cellHeightWithContentWidth:kViewWidth];
     }
     if (indexPath.section == 2) {
+        MKTextSwitchCellModel *cellModel = self.section2List[indexPath.row];
+        return [cellModel cellHeightWithContentWidth:kViewWidth];
+    }
+    if (indexPath.section == 3) {
         return 100.f;
     }
     return 44.f;
@@ -114,7 +122,7 @@ MKPIRPirSettingsPickerCellDelegate>
         return self.section1List.count;
     }
     if (section == 2) {
-        return self.section2List.count;
+        return ([MKPIRConnectModel shared].isV130 ? self.section2List.count : 0);
     }
     if (section == 3) {
         return self.section3List.count;
@@ -136,13 +144,19 @@ MKPIRPirSettingsPickerCellDelegate>
         return cell;
     }
     if (indexPath.section == 2) {
-        MKPIRPirSettingsPickerCell *cell = [MKPIRPirSettingsPickerCell initCellWithTableView:tableView];
+        MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
         cell.dataModel = self.section2List[indexPath.row];
         cell.delegate = self;
         return cell;
     }
+    if (indexPath.section == 3) {
+        MKPIRPirSettingsPickerCell *cell = [MKPIRPirSettingsPickerCell initCellWithTableView:tableView];
+        cell.dataModel = self.section3List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
     MKNormalTextCell *cell = [MKNormalTextCell initCellWithTableView:tableView];
-    cell.dataModel = self.section3List[indexPath.row];
+    cell.dataModel = self.section4List[indexPath.row];
     return cell;
 }
 
@@ -155,6 +169,20 @@ MKPIRPirSettingsPickerCellDelegate>
         //Function Switch
         self.dataModel.isOn = isOn;
         MKTextSwitchCellModel *cellModel = self.section0List[0];
+        cellModel.isOn = isOn;
+        return;
+    }
+    if (index == 1) {
+        //Repot When Motion Occupancy
+        self.dataModel.motionOccupancy = isOn;
+        MKTextSwitchCellModel *cellModel = self.section2List[0];
+        cellModel.isOn = isOn;
+        return;
+    }
+    if (index == 2) {
+        //Repot When No Motion Occupancy
+        self.dataModel.noMotionOccupancy = isOn;
+        MKTextSwitchCellModel *cellModel = self.section2List[1];
         cellModel.isOn = isOn;
         return;
     }
@@ -176,7 +204,7 @@ MKPIRPirSettingsPickerCellDelegate>
 
 #pragma mark - MKPIRPirSettingsPickerCellDelegate
 - (void)pir_pickerValueChanged:(NSInteger)index value:(NSInteger)value {
-    MKPIRPirSettingsPickerCellModel *cellModel = self.section2List[index];
+    MKPIRPirSettingsPickerCellModel *cellModel = self.section3List[index];
     cellModel.valueIndex = value;
     if (index == 0) {
         //PIR Sensitivity
@@ -197,7 +225,7 @@ MKPIRPirSettingsPickerCellDelegate>
         return;
     }
     BOOL detected = [userInfo[@"detected"] boolValue];
-    MKNormalTextCellModel *cellModel = self.section3List[0];
+    MKNormalTextCellModel *cellModel = self.section4List[0];
     cellModel.rightMsg = (detected ? @"Motion detected" : @"Motion not detected");
     [self.tableView mk_reloadSection:3 withRowAnimation:UITableViewRowAnimationNone];
 }
@@ -242,7 +270,7 @@ MKPIRPirSettingsPickerCellDelegate>
             //关闭状态
             MKNormalTextCellModel *statusModel = self.section3List[0];
             statusModel.rightMsg = @"";
-            [self.tableView mk_reloadSection:3 withRowAnimation:UITableViewRowAnimationNone];
+            [self.tableView mk_reloadSection:4 withRowAnimation:UITableViewRowAnimationNone];
         }
     } failedBlock:^(NSError * _Nonnull error) {
         @strongify(self);
@@ -256,7 +284,7 @@ MKPIRPirSettingsPickerCellDelegate>
     [MKPIRInterface pir_readPIRStatusWithSucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         self.dataModel.detected = [returnData[@"result"][@"detected"] boolValue];
-        MKNormalTextCellModel *statusModel = self.section3List[0];
+        MKNormalTextCellModel *statusModel = self.section4List[0];
         statusModel.rightMsg = (self.dataModel.detected ? @"Motion detected" : @"Motion not detected");
         [self.tableView mk_reloadSection:3 withRowAnimation:UITableViewRowAnimationNone];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -271,8 +299,9 @@ MKPIRPirSettingsPickerCellDelegate>
     [self loadSection1Datas];
     [self loadSection2Datas];
     [self loadSection3Datas];
+    [self loadSection4Datas];
     
-    for (NSInteger i = 0; i < 4; i ++) {
+    for (NSInteger i = 0; i < 5; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -302,25 +331,41 @@ MKPIRPirSettingsPickerCellDelegate>
 }
 
 - (void)loadSection2Datas {
+    MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
+    cellModel1.index = 1;
+    cellModel1.msg = @"Repot When Motion Occupancy";
+    cellModel1.isOn = self.dataModel.motionOccupancy;
+    cellModel1.noteMsg = @"*When the space transitions from an unoccupied state to an occupied state, shall an Information Payload be reported?";
+    [self.section2List addObject:cellModel1];
+    
+    MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
+    cellModel2.index = 2;
+    cellModel2.msg = @"Repot When Motion Occupancy";
+    cellModel2.isOn = self.dataModel.noMotionOccupancy;
+    cellModel2.noteMsg = @"*When the space transitions from an occupied state to an unoccupied state, shall an Information Payload be reported?";
+    [self.section2List addObject:cellModel2];
+}
+
+- (void)loadSection3Datas {
     MKPIRPirSettingsPickerCellModel *cellModel1 = [[MKPIRPirSettingsPickerCellModel alloc] init];
     cellModel1.index = 0;
     cellModel1.msg = @"PIR Sensitivity";
     cellModel1.valueIndex = self.dataModel.pirSensitivity;
-    [self.section2List addObject:cellModel1];
+    [self.section3List addObject:cellModel1];
 
     MKPIRPirSettingsPickerCellModel *cellModel2 = [[MKPIRPirSettingsPickerCellModel alloc] init];
     cellModel2.index = 1;
     cellModel2.msg = @"PIR Delay Time";
     cellModel2.valueIndex = self.dataModel.pirDelayTime;
-    [self.section2List addObject:cellModel2];
+    [self.section3List addObject:cellModel2];
 }
 
-- (void)loadSection3Datas {
+- (void)loadSection4Datas {
     MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
     cellModel.leftIcon = LOADICON(@"MKLoRaWAN-PIR", @"MKPIRPirSettingController", @"pir_pirSettingsIcon.png");
     cellModel.leftMsg = @"PIR Status";
     cellModel.rightMsg = (self.dataModel.detected ? @"Motion detected" : @"Motion not detected");
-    [self.section3List addObject:cellModel];
+    [self.section4List addObject:cellModel];
     if (!self.dataModel.isOn) {
         cellModel.rightMsg = @"";
     }
@@ -377,6 +422,13 @@ MKPIRPirSettingsPickerCellDelegate>
         _section3List = [NSMutableArray array];
     }
     return _section3List;
+}
+
+- (NSMutableArray *)section4List {
+    if (!_section4List) {
+        _section4List = [NSMutableArray array];
+    }
+    return _section4List;
 }
 
 - (NSMutableArray *)headerList {

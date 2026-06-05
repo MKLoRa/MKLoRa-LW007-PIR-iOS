@@ -428,6 +428,22 @@ NS_ASSUME_NONNULL_BEGIN
                                        sucBlock:(void (^)(void))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Report When Motion Occupancy.
+/// @param times 1~100.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)pir_configReportWhenMotionOccupancyStatus:(BOOL)isOn
+                                         sucBlock:(void (^)(void))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Report When No Motion Occupancy.
+/// @param times 1~100.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)pir_configReportWhenNoMotionOccupancyStatus:(BOOL)isOn
+                                           sucBlock:(void (^)(void))sucBlock
+                                        failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark ****************************************Device System Params************************************************
 
 /// Restart the device.

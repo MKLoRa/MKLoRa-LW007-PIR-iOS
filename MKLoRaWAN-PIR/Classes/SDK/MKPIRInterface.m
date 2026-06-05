@@ -465,6 +465,22 @@
                  failedBlock:failedBlock];
 }
 
++ (void)pir_readReportWhenMotionOccupancyStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                                failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_pir_taskReadReportWhenMotionOccupancyStatusOperation
+                     cmdFlag:@"4e"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)pir_readReportWhenNoMotionOccupancyStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_pir_taskReadReportWhenNoMotionOccupancyStatusOperation
+                     cmdFlag:@"4f"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 #pragma mark - 配置
 + (void)pir_readLorawanNetworkStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                      failedBlock:(void (^)(NSError *error))failedBlock {

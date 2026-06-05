@@ -16,6 +16,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *interval;
 
+/// V1.3.0开始支持
+@property (nonatomic, assign)BOOL motionOccupancy;
+
+/// V1.3.0开始支持
+@property (nonatomic, assign)BOOL noMotionOccupancy;
+
 /// 0:Low 1:Medium 2:High
 @property (nonatomic, assign)NSInteger pirSensitivity;
 

@@ -27,6 +27,8 @@
 
 @property (nonatomic, assign)NSInteger deviceType;
 
+@property (nonatomic, assign)BOOL isV130;
+
 @end
 
 @implementation MKPIRConnectModel
@@ -66,6 +68,10 @@
         }
         if (![self configDate]) {
             [self operationFailedMsg:@"Config Date Error" completeBlock:failedBlock];
+            return;
+        }
+        if (![self readFirmware]) {
+            [self operationFailedMsg:@"Read Firmware Error" completeBlock:failedBlock];
             return;
         }
         self.macAddress = macAddress;
@@ -128,6 +134,19 @@
     return success;
 }
 
+- (BOOL)readFirmware {
+    __block BOOL success = NO;
+    [MKPIRInterface pir_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.isV130 = [self isSupportNewFeatureWithFirmwareVersion:returnData[@"result"][@"firmware"]];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
 #pragma mark - private method
 - (void)operationFailedMsg:(NSString *)msg completeBlock:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
@@ -139,6 +158,50 @@
             block(error);
         }
     });
+}
+
+/// 判断固件版本是否支持新功能（大于等于 1.3.0）
+/// @param firmwareVersion 固件版本号，格式如 "V1.0.30" 或 "1.0.30"
+/// @return YES: 支持新功能（版本 >= 1.3.0）, NO: 不支持
+- (BOOL)isSupportNewFeatureWithFirmwareVersion:(NSString *)firmwareVersion {
+    if (!firmwareVersion || firmwareVersion.length == 0) {
+        return NO;
+    }
+    
+    // 移除开头的 'V' 或 'v'
+    NSString *versionStr = firmwareVersion;
+    if ([versionStr hasPrefix:@"V"] || [versionStr hasPrefix:@"v"]) {
+        versionStr = [versionStr substringFromIndex:1];
+    }
+    
+    // 分割版本号
+    NSArray *components = [versionStr componentsSeparatedByString:@"."];
+    if (components.count < 2) {
+        return NO;
+    }
+    
+    // 获取主要版本
+    NSInteger major = [components[0] integerValue];
+    NSInteger minor = [components[1] integerValue];
+    
+    // 获取补丁版本（可选，如果有第三位）
+    NSInteger patch = 0;
+    if (components.count >= 3) {
+        patch = [components[2] integerValue];
+    }
+    
+    // 版本比较：大于等于 1.3.0
+    if (major > 1) {
+        return YES;
+    } else if (major == 1) {
+        if (minor > 3) {
+            return YES;
+        } else if (minor == 3) {
+            return patch >= 0;  // 1.3.x 都支持（包括 1.3.0）
+        }
+    }
+    
+    return NO;
 }
 
 #pragma mark - getter

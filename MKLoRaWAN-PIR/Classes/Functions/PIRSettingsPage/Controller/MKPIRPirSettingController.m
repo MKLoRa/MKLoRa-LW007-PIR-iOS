@@ -333,14 +333,14 @@ MKPIRPirSettingsPickerCellDelegate>
 - (void)loadSection2Datas {
     MKTextSwitchCellModel *cellModel1 = [[MKTextSwitchCellModel alloc] init];
     cellModel1.index = 1;
-    cellModel1.msg = @"Repot When Motion Occupancy";
+    cellModel1.msg = @"Report When Motion Occupancy";
     cellModel1.isOn = self.dataModel.motionOccupancy;
     cellModel1.noteMsg = @"*When the space transitions from an unoccupied state to an occupied state, shall an Information Payload be reported?";
     [self.section2List addObject:cellModel1];
     
     MKTextSwitchCellModel *cellModel2 = [[MKTextSwitchCellModel alloc] init];
     cellModel2.index = 2;
-    cellModel2.msg = @"Repot When Motion Occupancy";
+    cellModel2.msg = @"Report When No Motion Occupancy";
     cellModel2.isOn = self.dataModel.noMotionOccupancy;
     cellModel2.noteMsg = @"*When the space transitions from an occupied state to an unoccupied state, shall an Information Payload be reported?";
     [self.section2List addObject:cellModel2];

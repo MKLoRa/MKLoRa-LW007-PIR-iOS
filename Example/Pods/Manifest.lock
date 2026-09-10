@@ -446,31 +446,31 @@ PODS:
     - MJRefresh (~> 3.7.5)
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
-  - MKIotDMApp/LoginManager (0.1.0):
+  - MKIotDMApp/LoginManager (0.1.2):
     - HHTransition
     - MKIotDMApp/Network
     - MLInputDodger
-  - MKIotDMApp/Network (0.1.0):
+  - MKIotDMApp/Network (0.1.2):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKLoRaWAN-PIR (1.0.4):
-    - MKLoRaWAN-PIR/ConnectModule (= 1.0.4)
-    - MKLoRaWAN-PIR/CTMediator (= 1.0.4)
-    - MKLoRaWAN-PIR/Expand (= 1.0.4)
-    - MKLoRaWAN-PIR/Functions (= 1.0.4)
-    - MKLoRaWAN-PIR/SDK (= 1.0.4)
-    - MKLoRaWAN-PIR/Target (= 1.0.4)
-  - MKLoRaWAN-PIR/ConnectModule (1.0.4):
+  - MKLoRaWAN-PIR (1.0.5):
+    - MKLoRaWAN-PIR/ConnectModule (= 1.0.5)
+    - MKLoRaWAN-PIR/CTMediator (= 1.0.5)
+    - MKLoRaWAN-PIR/Expand (= 1.0.5)
+    - MKLoRaWAN-PIR/Functions (= 1.0.5)
+    - MKLoRaWAN-PIR/SDK (= 1.0.5)
+    - MKLoRaWAN-PIR/Target (= 1.0.5)
+  - MKLoRaWAN-PIR/ConnectModule (1.0.5):
     - MKBaseModuleLibrary
     - MKLoRaWAN-PIR/SDK
-  - MKLoRaWAN-PIR/CTMediator (1.0.4):
+  - MKLoRaWAN-PIR/CTMediator (1.0.5):
     - CTMediator
     - MKBaseModuleLibrary
-  - MKLoRaWAN-PIR/Expand (1.0.4):
+  - MKLoRaWAN-PIR/Expand (1.0.5):
     - FMDB
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKLoRaWAN-PIR/Functions (1.0.4):
+  - MKLoRaWAN-PIR/Functions (1.0.5):
     - HHTransition
     - MKBaseModuleLibrary
     - MKCustomUIModule
@@ -481,9 +481,9 @@ PODS:
     - MKLoRaWAN-PIR/SDK
     - MLInputDodger
     - NordicDFU (= 4.16.0)
-  - MKLoRaWAN-PIR/SDK (1.0.4):
+  - MKLoRaWAN-PIR/SDK (1.0.5):
     - MKBaseBleModule
-  - MKLoRaWAN-PIR/Target (1.0.4):
+  - MKLoRaWAN-PIR/Target (1.0.5):
     - MKLoRaWAN-PIR/Functions
   - MLInputDodger (1.5.2)
   - NordicDFU (4.16.0):
@@ -530,8 +530,8 @@ SPEC CHECKSUMS:
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKIotDMApp: 9b9e0ec6f10ce220384a82b0eaf1607be488c209
-  MKLoRaWAN-PIR: 035101ff2c5363c72bd8a8ddfcc54702a3215693
+  MKIotDMApp: 2b53434ec0dc58d264a1fa5b3ba2ab6fa0c68688
+  MKLoRaWAN-PIR: d2a0fe1dc4902e5b02ab571155ae499951e0344a
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef

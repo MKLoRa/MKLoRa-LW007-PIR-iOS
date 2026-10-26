@@ -1,0 +1,1 @@
+../Functions/SelftestPage/View/MKPIRBatteryInfoCell.h

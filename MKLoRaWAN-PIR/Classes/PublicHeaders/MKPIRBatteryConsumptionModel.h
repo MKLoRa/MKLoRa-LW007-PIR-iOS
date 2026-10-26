@@ -1,0 +1,1 @@
+../Functions/BatteryConsumptionPage/Model/MKPIRBatteryConsumptionModel.h

@@ -1,0 +1,1 @@
+../Functions/BatteryConsumptionPage/View/MKPIRBatteryInfoForV2Cell.h

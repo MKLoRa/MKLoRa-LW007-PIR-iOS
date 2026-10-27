@@ -1,1 +1,0 @@
-../Functions/THSettingsPage/View/MKPIRTHAlarmCell.h

@@ -1,1 +1,0 @@
-../Functions/DeviceSettingPage/Model/MKPIRDeviceSettingModel.h

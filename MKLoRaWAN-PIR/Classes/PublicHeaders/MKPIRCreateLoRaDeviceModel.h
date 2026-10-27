@@ -1,1 +1,0 @@
-../Functions/LoRaSettingPage/Model/MKPIRCreateLoRaDeviceModel.h

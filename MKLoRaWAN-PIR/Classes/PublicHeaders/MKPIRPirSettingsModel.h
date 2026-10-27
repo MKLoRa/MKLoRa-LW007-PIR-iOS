@@ -1,1 +1,0 @@
-../Functions/PIRSettingsPage/Model/MKPIRPirSettingsModel.h

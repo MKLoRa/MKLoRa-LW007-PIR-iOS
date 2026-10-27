@@ -1,1 +1,0 @@
-../Functions/HallSettingsPage/Model/MKPIRHallSettingsModel.h

@@ -1,1 +1,0 @@
-../Functions/THSettingsPage/Model/MKPIRTHSettingsModel.h

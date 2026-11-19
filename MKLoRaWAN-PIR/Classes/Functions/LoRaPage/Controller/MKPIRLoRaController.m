@@ -20,7 +20,8 @@
 #import "MKPIRLoRaPageModel.h"
 
 #import "MKPIRLoRaAppSettingController.h"
-#import "MKPIRLoRaSettingController.h"
+#import "MKLoRaFullSettingController.h"
+#import "MKPIRLoRaSettingModel.h"
 
 @interface MKPIRLoRaController ()<UITableViewDelegate, UITableViewDataSource>
 
@@ -62,7 +63,7 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.row == 1) {
         //Connection Settings
-        MKPIRLoRaSettingController *vc = [[MKPIRLoRaSettingController alloc] init];
+        MKLoRaFullSettingController *vc = [[MKLoRaFullSettingController alloc] initWithProtocol:[[MKPIRLoRaSettingModel alloc] init]];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

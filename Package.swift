@@ -17,6 +17,7 @@ let package = Package(
         .package(url: "https://github.com/ccgus/fmdb.git", from: "2.7.0"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.16"),
     ],
     targets: [
         .target(
@@ -36,6 +37,7 @@ let package = Package(
                 .product(name: "FMDB", package: "fmdb"),
                 .product(name: "NordicDFU", package: "ios-dfu-library"),
                 .product(name: "MKIotDMApp", package: "mkiotdm_ios"),
+                .product(name: "MKLoRaCommonModule", package: "LoRaCommonModule"),
             ],
             path: "MKLoRaWAN-PIR",
             exclude: ["Classes/SDK"],
@@ -69,9 +71,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/LoRaApplicationPage/Model"),
                 .headerSearchPath("Classes/Functions/LoRaPage/Controller"),
                 .headerSearchPath("Classes/Functions/LoRaPage/Model"),
-                .headerSearchPath("Classes/Functions/LoRaSettingPage/Controller"),
-                .headerSearchPath("Classes/Functions/LoRaSettingPage/Model"),
-                .headerSearchPath("Classes/Functions/LoRaSettingPage/View"),
                 .headerSearchPath("Classes/Functions/PIRSettingsPage/Controller"),
                 .headerSearchPath("Classes/Functions/PIRSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/PIRSettingsPage/View"),

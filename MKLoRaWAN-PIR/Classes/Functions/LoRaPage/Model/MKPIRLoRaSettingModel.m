@@ -10,7 +10,12 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKIDMLoginManager.h"
+#import "MKIDMNetWorkRequest.h"
+#import "MKIDMUrlDefinition.h"
+
 #import "MKPIRConnectModel.h"
+#import "MKPIRCreateLoRaDeviceModel.h"
 
 #import "MKPIRInterface.h"
 #import "MKPIRInterface+MKPIRConfig.h"
@@ -22,7 +27,9 @@
         _supportClassType = NO;
         _supportMessageType = YES;
         _supportServerPlatform = YES;
-        _supportMaxRetransmissionTimes = NO;
+        _supportMaxRetransmissionTimes = YES;
+        _supportADRACK = NO;
+        _supportTransmissions = NO;
     }
     return self;
 }
@@ -928,6 +935,88 @@
         _configModel = [[MKPIRLoRaSettingConfigModel alloc] init];
     }
     return _configModel;
+}
+
+#pragma mark - MKLoRaFullSettingPageProtocol
+- (BOOL)supportClassType {
+    return self.configModel.supportClassType;
+}
+
+- (BOOL)supportMessageType {
+    return self.configModel.supportMessageType;
+}
+
+- (BOOL)supportServerPlatform {
+    return self.configModel.supportServerPlatform;
+}
+
+- (BOOL)supportMaxRetransmissionTimes {
+    return self.configModel.supportMaxRetransmissionTimes;
+}
+
+- (BOOL)supportADRACK {
+    return self.configModel.supportADRACK;
+}
+
+- (BOOL)supportTransmissions {
+    return self.configModel.supportTransmissions;
+}
+
+- (BOOL)supportEU868SingleChannel {
+    return [MKPIRConnectModel shared].deviceType == 1;
+}
+
+- (NSArray <NSString *>*)retransmissionValueList {
+    return @[@"0",@"1",@"2",@"3",@"4",@"5",@"6",@"7"];
+}
+
+- (NSString *)mokoDevEUI {
+    NSString *macAddress = [[MKPIRConnectModel shared].macAddress stringByReplacingOccurrencesOfString:@":" withString:@""];
+    NSString *eui = [NSString stringWithFormat:@"%@%@%@",[macAddress substringToIndex:6],@"FFFF",[macAddress substringFromIndex:6]];
+    return [eui uppercaseString];
+}
+
+- (NSString *)account {
+    return [MKIDMLoginManager sharedManager].userInfo[@"username"] ?: @"";
+}
+
+- (BOOL)isLoggedIn {
+    return [MKIDMLoginManager sharedManager].isLoggedIn;
+}
+
+- (void)showLoginFromViewController:(UIViewController *)viewController completion:(void (^)(void))completion {
+    [[MKIDMLoginManager sharedManager] showLoginFromViewController:viewController navigateToTabBar:NO completion:completion];
+}
+
+- (void)showLogoutFromViewController:(UIViewController *)viewController completion:(void (^)(void))completion {
+    [[MKIDMLoginManager sharedManager] showExitAlertFromViewController:viewController completion:completion];
+}
+
+- (void)addDeviceToCloudWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *))failedBlock {
+    MKPIRCreateLoRaDeviceModel *createModel = [[MKPIRCreateLoRaDeviceModel alloc] init];
+    createModel.macAddress = [MKPIRConnectModel shared].macAddress;
+    createModel.gwId = self.gatewayEUI;
+    createModel.region = self.region;
+    createModel.username = self.account;
+
+    NSDictionary *params = [createModel params];
+    if (ValidStr(params[@"error"])) {
+        [self operationFailedBlockWithMsg:params[@"error"] block:failedBlock];
+        return;
+    }
+
+    NSString *urlString = MKIDMRequstUrl(@"/mqtt/lora/createLoraFromApp");
+    [[MKIDMNetWorkRequest shared] POST:urlString
+                            parameters:params
+                          successBlock:^(id returnData) {
+        if (sucBlock) {
+            sucBlock();
+        }
+    } failureBlock:^(NSError *error) {
+        if (failedBlock) {
+            failedBlock(error);
+        }
+    }];
 }
 
 @end

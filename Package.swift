@@ -17,7 +17,7 @@ let package = Package(
         .package(url: "https://github.com/ccgus/fmdb.git", from: "2.7.0"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
-        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.28"),
+        .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.41"),
     ],
     targets: [
         .target(

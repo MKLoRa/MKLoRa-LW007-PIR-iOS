@@ -8,13 +8,17 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaApplicationPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKPIRLoRaAppSettingModel : NSObject
+@interface MKPIRLoRaAppSettingModel : NSObject<MKLoRaApplicationPageProtocol>
 
 @property (nonatomic, copy)NSString *timeSyncInterval;
 
 @property (nonatomic, copy)NSString *checkInterval;
+
+@property (nonatomic, assign)BOOL hideMessageType;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

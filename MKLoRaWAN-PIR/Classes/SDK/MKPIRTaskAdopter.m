@@ -345,8 +345,8 @@
         operationID = mk_pir_taskReadRHThresholdAlarmStatusOperation;
     }else if ([cmd isEqualToString:@"3e"]) {
         //读取湿度上限阈值
-        NSNumber *minValue = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
-        NSNumber *maxValue = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 2)];
+        NSString *minValue = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
+        NSString *maxValue = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 2)];
         resultDic = @{
             @"minValue":minValue,
             @"maxValue":maxValue,

@@ -27,6 +27,7 @@
 
 @interface MKPIRSelftestV2Controller ()<UITableViewDelegate,
 UITableViewDataSource,
+MKTextFieldCellDelegate,
 MKPIRSelftestVoltageThresholdCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;

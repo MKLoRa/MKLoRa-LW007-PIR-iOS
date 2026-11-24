@@ -13,7 +13,8 @@
 
 #import "MKAlertView.h"
 
-#import "MKPIRLoRaController.h"
+#import "MKLoRaController.h"
+#import "MKPIRLoRaPageModel.h"
 #import "MKPIRGeneralController.h"
 #import "MKPIRBleSettingsController.h"
 #import "MKPIRDeviceSettingController.h"
@@ -36,6 +37,8 @@
 @end
 
 @implementation MKPIRTabBarController
+
+@dynamic delegate;
 
 - (void)dealloc {
     NSLog(@"MKPIRTabBarController销毁");
@@ -92,7 +95,7 @@
     [self dismissViewControllerAnimated:YES completion:^{
         @strongify(self);
         if ([self.delegate respondsToSelector:@selector(mk_pir_needResetScanDelegate:)]) {
-            [self.delegate mk_pir_needResetScanDelegate:NO];
+            [(id<MKPIRTabBarControllerDelegate>)self.delegate mk_pir_needResetScanDelegate:NO];
         }
     }];
 }
@@ -102,7 +105,7 @@
     [self dismissViewControllerAnimated:YES completion:^{
         @strongify(self);
         if ([self.delegate respondsToSelector:@selector(mk_pir_needResetScanDelegate:)]) {
-            [self.delegate mk_pir_needResetScanDelegate:YES];
+            [(id<MKPIRTabBarControllerDelegate>)self.delegate mk_pir_needResetScanDelegate:YES];
         }
     }];
 }
@@ -180,7 +183,9 @@
 }
 
 - (void)loadSubPages {
-    MKPIRLoRaController *loraPage = [[MKPIRLoRaController alloc] init];
+    MKLoRaController *loraPage = [[MKLoRaController alloc] init];
+    MKPIRLoRaPageModel *loraModel = [[MKPIRLoRaPageModel alloc] init];
+    loraPage.protocol = loraModel;
     loraPage.tabBarItem.title = @"LORA";
     loraPage.tabBarItem.image = LOADICON(@"MKLoRaWAN-PIR", @"MKPIRTabBarController", @"pir_lora_tabBarUnselected.png");
     loraPage.tabBarItem.selectedImage = LOADICON(@"MKLoRaWAN-PIR", @"MKPIRTabBarController", @"pir_lora_tabBarSelected.png");

@@ -36,6 +36,7 @@
 @interface MKPIRPirSettingController ()<UITableViewDelegate,
 UITableViewDataSource,
 mk_textSwitchCellDelegate,
+MKTextFieldCellDelegate,
 MKPIRPirSettingsPickerCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;

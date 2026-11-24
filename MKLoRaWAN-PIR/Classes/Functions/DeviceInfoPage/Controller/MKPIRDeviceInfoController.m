@@ -25,8 +25,11 @@
 
 #import "MKPIRDeviceInfoModel.h"
 
-#import "MKPIRUpdateController.h"
-#import "MKPIRDebuggerController.h"
+#import "MKLoRaUpdateController.h"
+#import "MKLoRaDebuggerController.h"
+
+#import "MKPIRUpdateModel.h"
+#import "MKPIRDebuggerModel.h"
 #import "MKPIRSelftestController.h"
 #import "MKPIRSelftestV2Controller.h"
 #import "MKPIRBatteryConsumptionController.h"
@@ -112,8 +115,10 @@ MKPIRTextButtonCellDelegate>
         return;
     }
     if (indexPath.section == 6 && indexPath.row == 0) {
-        MKPIRDebuggerController *vc = [[MKPIRDebuggerController alloc] init];
-        vc.macAddress = self.dataModel.macAddress;
+        MKPIRDebuggerModel *model = [[MKPIRDebuggerModel alloc] init];
+        model.macAddress = self.dataModel.macAddress;
+        MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -192,7 +197,8 @@ MKPIRTextButtonCellDelegate>
 - (void)pir_textButtonCell_buttonAction:(NSInteger)index {
     if (index == 0) {
         //DFU
-        MKPIRUpdateController *vc = [[MKPIRUpdateController alloc] init];
+        MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
+        vc.protocol = [[MKPIRUpdateModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

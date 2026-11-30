@@ -269,7 +269,7 @@ MKPIRPirSettingsPickerCellDelegate>
             [self readPIRStatus];
         }else {
             //关闭状态
-            MKNormalTextCellModel *statusModel = self.section3List[0];
+            MKNormalTextCellModel *statusModel = self.section4List[0];
             statusModel.rightMsg = @"";
             [self.tableView mk_reloadSection:4 withRowAnimation:UITableViewRowAnimationNone];
         }
